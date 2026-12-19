@@ -1,0 +1,5 @@
+deltakit==0.10.2
+stim
+pymatching
+numpy
+matplotlib
