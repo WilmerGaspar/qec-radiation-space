@@ -2,7 +2,7 @@
 
 **Question:** a particle hit (cosmic ray or radioactivity) can wipe out a superconducting chip for milliseconds. What does that do to Surface-17 on IQM Garnet? How much do materials choices help? What happens if the radiation is 10, 100 or 1000 times stronger, as it could be in space?
 
-This project started as v3 of [surface17-qpac](https://github.com/WilmerGaspar/surface17-qpac). It builds on that repository's [time-aware model of Garnet](https://github.com/WilmerGaspar/surface17-qpac/tree/main/v2), checked on the real chip, and its [per-qubit calibrated noise for Deltakit](https://github.com/WilmerGaspar/surface17-qpac/tree/main/deltakit_proto). The folder [`garnet_model/`](garnet_model/) holds a copy of the parts it needs, so this repository runs on its own.
+This project started as v3 of [surface17-qpac](https://github.com/WilmerGaspar/surface17-qpac). It builds on that repository's [time-aware model of Garnet](https://github.com/WilmerGaspar/surface17-qpac/tree/main/v2), checked on the real chip, and on the per-qubit calibrated noise model for Deltakit, now in its own repository: [deltakit-calibrated-noise](https://github.com/WilmerGaspar/deltakit-calibrated-noise). The folder [`garnet_model/`](garnet_model/) holds a copy of the parts it needs, so this repository runs on its own.
 
 ## What the literature measured (verified in the original papers)
 
@@ -99,7 +99,7 @@ It takes about 20 seconds. `--quick` uses 20,000 shots instead of 200,000. Resul
 | File | What it does |
 |---|---|
 | `radiation_bursts.py` | The simulation and the figure. |
-| `garnet_model/calibrated_noise.py` | `CalibratedPhysicalNoise`: per-qubit, per-coupler noise for Deltakit. |
+| `garnet_model/calibrated_noise.py` | `CalibratedPhysicalNoise`: per-qubit, per-coupler noise for Deltakit (copy of [deltakit-calibrated-noise](https://github.com/WilmerGaspar/deltakit-calibrated-noise) 0.1.0). |
 | `garnet_model/garnet.py` | The native Surface-17 circuit on Garnet with Deltakit noise, decoding and logical error. |
 | `garnet_model/native_circuit.py` | The native gate sequence (H, CZ, reset, measurement). |
 | `garnet_model/garnet_calibration.json` | IQM's example Garnet values (20 qubits, 30 couplers); not a live calibration. |
