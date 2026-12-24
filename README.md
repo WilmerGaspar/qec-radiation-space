@@ -4,6 +4,12 @@
 
 This project started as v3 of [surface17-qpac](https://github.com/WilmerGaspar/surface17-qpac). It builds on that repository's [time-aware model of Garnet](https://github.com/WilmerGaspar/surface17-qpac/tree/main/v2), checked on the real chip, and on the per-qubit calibrated noise model for Deltakit, now in its own repository: [deltakit-calibrated-noise](https://github.com/WilmerGaspar/deltakit-calibrated-noise). The folder [`garnet_model/`](garnet_model/) holds a copy of the parts it needs, so this repository runs on its own.
 
+## Try it: interactive demo
+
+**[Open the demo](https://wilmergaspar.github.io/qec-radiation-space/)** (English and Spanish, works on a phone). Pick one of 20 published chip materials, choose the junction protection and turn up the radiation. The page shows how many of every 100 error-corrected runs end with an error.
+
+The demo uses a different reference chip from the results below: median gate and readout errors published in [arXiv:2408.12433](https://arxiv.org/abs/2408.12433), one Surface-17 round plus a 5 µs wait, and the material lifetimes linked on the page. It is a simulation, not a measurement, and it assumes the same impacts for every material.
+
 ## What the literature measured (verified in the original papers)
 
 | Source | What it measured | Quote |
@@ -85,6 +91,8 @@ It takes about 20 seconds. `--quick` uses 20,000 shots instead of 200,000. Resul
 
 ## Resumen en español
 
+**Demostración interactiva:** [ábrela aquí](https://wilmergaspar.github.io/qec-radiation-space/). Elige un material, sube la radiación y mira cuántas corridas fallan. Es una simulación.
+
 **Pregunta:** un impacto de radiación (rayo cósmico o radiactividad) puede dejar inservible un chip superconductor durante milisegundos. ¿Qué le pasa a Surface-17 en IQM Garnet, cuánto ayudan los materiales y qué pasa con 10, 100 o 1000 veces más radiación, como podría ocurrir en el espacio?
 
 - **Datos reales (de Google):** sin "ingeniería del gap", un impacto cada 10 segundos que dura de 25 a 30 ms. Con ingeniería del gap (un cambio de materiales en la unión Josephson), una ráfaga por hora que dura unos 0,4 ms.
@@ -104,6 +112,7 @@ It takes about 20 seconds. `--quick` uses 20,000 shots instead of 200,000. Resul
 | `garnet_model/native_circuit.py` | The native gate sequence (H, CZ, reset, measurement). |
 | `garnet_model/garnet_calibration.json` | IQM's example Garnet values (20 qubits, 30 couplers); not a live calibration. |
 | `results/` | The numbers (JSON) and the figure. |
+| `docs/index.html` | The interactive demo (one file, with its precomputed numbers). |
 
 ## License / Licencia
 
