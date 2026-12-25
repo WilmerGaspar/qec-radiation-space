@@ -8,7 +8,7 @@ This project started as v3 of [surface17-qpac](https://github.com/WilmerGaspar/s
 
 **[Open the demo](https://wilmergaspar.github.io/qec-radiation-space/)** (English and Spanish, works on a phone). Pick one of 20 published chip materials, choose the junction protection and turn up the radiation. The page shows how many of every 100 error-corrected runs end with an error.
 
-The demo uses a different reference chip from the results below: median gate and readout errors published in [arXiv:2408.12433](https://arxiv.org/abs/2408.12433), one Surface-17 round plus a 5 µs wait, and the material lifetimes linked on the page. It is a simulation, not a measurement, and it assumes the same impacts for every material.
+The demo uses a different reference chip from the results below: median gate and readout errors published in [arXiv:2408.12433](https://arxiv.org/abs/2408.12433), ten Surface-17 rounds of 1.1 µs, and the material lifetimes linked on the page. It is a simulation, not a measurement, and it assumes the same impacts for every material. The table, the code, the ranges and a check against Google's Willow chip are in [`materials/`](materials/).
 
 ## What the literature measured (verified in the original papers)
 
@@ -55,7 +55,7 @@ The demo uses a different reference chip from the results below: median gate and
 
 - **Materials matter more than the environment here.** On the ground, going from the Sycamore-type to the Willow-type bursts cuts the degraded time by a factor of about 20,000: fewer bursts (once an hour instead of every 10 s) and shorter ones (0.4 ms instead of 25 ms). Google attributes this change to gap engineering, although the two chips also differ in other ways.
 - **Without a materials fix, a chip like this could not keep a logical qubit in a 100× harsher environment:** it would be degraded more than half of the time.
-- **With gap engineering, even the ×1000 what-if stays below 0.1 % of the time**, if the remaining bursts scale with the particle flux and are not larger than the ones assumed here.
+- **With gap engineering, even the ×1000 what-if stays below 0.1 % of the time**, if the remaining bursts scale with the particle flux and are not larger than the ones assumed here. This counts only the hourly bursts. The phase-error bursts of Kurilovich 2025 (one every 71 s, about 1 ms) would add about 1.4 % of the time at ×1000, if each one degraded the logical qubit.
 
 ## What this does not model (read before quoting)
 
@@ -67,7 +67,7 @@ The demo uses a different reference chip from the results below: median gate and
 - **Pauli approximation.** Decay is Pauli-twirled, as in v2 and in Deltakit. Real decay pulls qubits towards |0⟩.
 - **Decoder.** Standard matching (PyMatching) that does not know a burst is happening. A decoder that detects the burst and adapts could do better; we have not tested that.
 
-We do not claim new theory. Tan et al. (2026) and others study the surface code under bursts in general. What is new here is putting measured burst parameters on top of a real chip's per-qubit calibration, in open code, and comparing materials choices with harsher environments.
+We do not claim new theory. Tan et al. (2026) and others study the surface code under bursts in general. [Baity et al. (2026)](https://arxiv.org/abs/2602.06202) and Cogitan's [radchain](https://github.com/Cogitan/radchain) simulate the radiation physics in more detail, from the particle to the logical error. What is new here is putting measured burst parameters on top of a real chip's per-qubit calibration, in open code, and comparing materials choices with harsher environments.
 
 ## Next steps
 
@@ -98,7 +98,7 @@ It takes about 20 seconds. `--quick` uses 20,000 shots instead of 200,000. Resul
 - **Datos reales (de Google):** sin "ingeniería del gap", un impacto cada 10 segundos que dura de 25 a 30 ms. Con ingeniería del gap (un cambio de materiales en la unión Josephson), una ráfaga por hora que dura unos 0,4 ms.
 - **Resultado 1:** el error lógico de Surface-17 se duplica cuando la radiación limita el T1 a unos 19 µs, la mitad del T1 típico de esos qubits. Con los impactos más fuertes (T1 de 1 µs), el qubit lógico se pierde.
 - **Resultado 2:** en tierra, sin ingeniería del gap, el qubit lógico está degradado el 0,74 % del tiempo. Con ingeniería del gap, el 0,000033 %: unas 20.000 veces menos.
-- **Resultado 3 (escenarios, no medidos):** con 100 veces más impactos, el chip sin ingeniería del gap estaría degradado el 55 % del tiempo. Con ingeniería del gap, incluso con 1000 veces más, menos del 0,1 %.
+- **Resultado 3 (escenarios, no medidos):** con 100 veces más impactos, el chip sin ingeniería del gap estaría degradado el 55 % del tiempo. Con ingeniería del gap, incluso con 1000 veces más, menos del 0,1 %, sin contar los errores de fase, que podrían sumar cerca del 1,4 %.
 - **Conclusión:** para llevar computación cuántica al espacio, **la ciencia de materiales es la clave**.
 - **Límites:** no hay datos publicados de ráfagas en Garnet, los niveles del espacio son escenarios y no mediciones, y todavía faltan los errores de fase por cambios de frecuencia.
 
@@ -113,6 +113,7 @@ It takes about 20 seconds. `--quick` uses 20,000 shots instead of 200,000. Resul
 | `garnet_model/garnet_calibration.json` | IQM's example Garnet values (20 qubits, 30 couplers); not a live calibration. |
 | `results/` | The numbers (JSON) and the figure. |
 | `docs/index.html` | The interactive demo (one file, with its precomputed numbers). |
+| `materials/` | The 20 materials: data, calculation, ranges, limits and a check against a real chip. |
 
 ## License / Licencia
 
