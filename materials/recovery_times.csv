@@ -1,0 +1,10 @@
+recovery_us,uncertainty_us,metal_next_to_the_aluminum_junction,base,how,source,quote
+13,1,niobium,silicon,qubit decay after ionizing radiation,2602.23544,"with a characteristic time of 13 ± 1 µs"
+21,2,tantalum,sapphire,correlated bit flips after muons,2402.04245,"recombination times to be 36±3 µs and 21±2 µs, respectively"
+38,,not stated,not stated,qubit decay after muons,2512.18171,"T1 relaxes to its equilibrium value with a 1/e time constant of 38 µs"
+100,,aluminum (gap-engineered junction),silicon,qubit decay after alpha particles,2603.13460,"The characteristic recovery timescale of these correlated errors is approximately 100 µs"
+130,40,niobium,silicon,qubit decay after a charge burst,2012.06029,"yields a recovery time of τ = 130 ± 40 µs"
+700,,aluminum,sapphire,qubit decay after impacts,2505.08104,"The associated time constants ∼ 0.7 ms are insensitive to the gap engineering"
+700,,aluminum (fast junction orientation),silicon,qubit decay after impacts,2402.03208,"the other five qubits have a fast (τ ≈ 0.7 ms) recovery"
+6000,,aluminum (slow junction orientation),silicon,qubit decay after impacts,2402.03208,"five qubits have a slow (τ ≈ 6 ms) recovery"
+25000,,aluminum,silicon,correlated errors after impacts,2104.05219,"the decay timescale is tightly grouped in the 25 to 30 ms range"

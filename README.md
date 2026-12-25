@@ -6,9 +6,9 @@ This project started as v3 of [surface17-qpac](https://github.com/WilmerGaspar/s
 
 ## Try it: interactive demo
 
-**[Open the demo](https://wilmergaspar.github.io/qec-radiation-space/)** (English and Spanish, works on a phone). Pick one of 20 published chip materials, choose the junction protection and turn up the radiation. The page shows how many of every 100 error-corrected runs end with an error.
+**[Open the demo](https://wilmergaspar.github.io/qec-radiation-space/)** (English and Spanish, works on a phone). Pick one of 20 published chip materials, choose how the chip recovers from a hit and turn up the radiation. The page shows how many of every 100 error-corrected runs end with an error.
 
-The demo uses a different reference chip from the results below: median gate and readout errors published in [arXiv:2408.12433](https://arxiv.org/abs/2408.12433), ten Surface-17 rounds of 1.1 µs, and the material lifetimes linked on the page. It is a simulation, not a measurement, and it assumes the same impacts for every material. The table, the code, the ranges and a check against Google's Willow chip are in [`materials/`](materials/).
+The demo uses a different reference chip from the results below: median gate and readout errors published in [arXiv:2408.12433](https://arxiv.org/abs/2408.12433), ten Surface-17 rounds of 1.1 µs, and the material lifetimes linked on the page. It is a simulation, not a measurement. The table, the code, the ranges, published recovery times and two checks against Google chips (one with a real impact) are in [`materials/`](materials/).
 
 ## What the literature measured (verified in the original papers)
 
@@ -59,8 +59,9 @@ The demo uses a different reference chip from the results below: median gate and
 
 ## What this does not model (read before quoting)
 
+- **Recovery time.** Only Google's 25 ms and 0.4 ms are used here. Published chips recover in 13 µs to 25 ms, and that changes the result a lot ([details](materials/README.md#recovery-time-matters-most)).
 - **Garnet's own burst data.** We found no published burst measurements for IQM Garnet. We apply Google's measured parameters to Garnet's calibrated model as a what-if.
-- **Space rates are not measured.** ×10, ×100 and ×1000 are scenarios, not orbit data. A real estimate needs a radiation-environment model for a given orbit and shielding. That is a next step.
+- **Space rates are scenarios.** ×10, ×100 and ×1000 are not orbit data. As a guide, Planck's measurements at L2 point to about 45 to 130 times the hits on the ground ([details](materials/README.md#how-much-radiation-is-there-in-space)). A real estimate needs a radiation-environment model for a given orbit and shielding. That is a next step.
 - **Size of the remaining bursts on gap-engineered chips.** Google does not yet know their cause. We use the same peak (T1 = 1 µs) as for the large hits, which is a pessimistic guess.
 - **Frequency shifts** (Kurilovich 2025: up to 3 MHz for about 1 ms) still happen on gap-engineered chips. They cause phase errors and are not in this model yet.
 - **Spread in space and the first microseconds.** A hit starts as a local hot spot and spreads over the chip within about 1 ms (McEwen 2022). We apply the burst to all 17 qubits at once. This is reasonable for a 17-qubit patch, since Willow's bursts cover about 30 qubits, but it is not exact.

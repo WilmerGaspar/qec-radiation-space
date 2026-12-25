@@ -20,9 +20,9 @@ ROUNDS, CYCLE = 10, 1.1  # cycle in us, arXiv:2408.13687
 READOUT = 0.5  # us that an ancilla waits before and during its readout (assumption)
 CHIPS = {"published": (9e-4, 5e-3, 3e-2), "better": (1.8e-4, 1e-3, 6e-3)}  # 1-qubit, CZ, readout; arXiv:2408.12433 medians, and 5 times lower
 GRID = [.15, .25, .4, .7, 1, 1.5, 2.2, 3.2, 5, 8, 12, 18, 27, 40, 60, 85, 120, 170, 250, 360, 520, 800, 1200]  # T1, us
-CASES = {"none": (1 / 10, 25e-3), "some": (1 / 10, 2.5e-3), "strong": (1 / 3600, 4e-4)}  # impacts per second, recovery time in s
+CASES = {"slow": (1 / 10, 25e-3), "fast": (1 / 10, 1.3e-4), "protected": (1 / 3600, 4e-4)}  # impacts per second, recovery time in s; see recovery_times.csv
 MULT = [1, 3, 10, 30, 100, 300, 1000]
-VARIANTS = [(1, 1.0), (3, 1.0), (1 / 3, 1.0), (1, 0.1)]  # recovery time factor, impact strength factor; the first is the nominal case
+VARIANTS = [(1, 1.0), (4, 1.0), (1 / 4, 1.0), (1, 0.1)]  # recovery time factor, impact strength factor; the first is the nominal case
 PHASE_RATE, PHASE_TIME = 1 / 71, 3e-3  # phase-error bursts left with gap engineering, arXiv:2506.18228 (about 1 ms; 3 ms used as a limit)
 
 
@@ -100,19 +100,19 @@ def main():
             d[chip] = {}
             for case in CASES:
                 e = [[100 * avg[(chip, case, m, v)][i] for v in VARIANTS] for m in MULT]
-                extra = [50 * min(1, m * PHASE_RATE * PHASE_TIME) if case == "strong" else 0 for m in MULT]
+                extra = [50 * min(1, m * PHASE_RATE * PHASE_TIME) if case == "protected" else 0 for m in MULT]
                 d[chip][case] = dict(error=[round(x[0], 2) for x in e], low=[round(min(x), 2) for x in e], high=[round(min(50, max(x) + y), 2) for x, y in zip(e, extra)])
         out.append(d)
-    out.sort(key=lambda d: d["published"]["none"]["error"][0])
+    out.sort(key=lambda d: d["published"]["slow"]["error"][0])
     json.dump(dict(rounds=ROUNDS, cycle_us=CYCLE, chips=CHIPS, radiation=MULT, error_unit="percent of runs", checks={k: round(100 * v, 2) for k, v in checks.items()}, materials=out), open(HERE / "results.json", "w"), ensure_ascii=False, indent=1)
     with open(HERE / "results.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["material", "base", "T1 at 4.7 GHz (us)", "error on the ground (%)", "spread between qubits (%)", "x100 no protection (%)", "x100 no protection, range (%)", "x100 strong protection (%)", "x100 strong protection, range (%)", "source", "ionizing radiation measured in"])
+        w.writerow(["material", "base", "T1 at 4.7 GHz (us)", "error on the ground (%)", "spread between qubits (%)", "x100 slow recovery (%)", "x100 slow recovery, range (%)", "x100 fast recovery (%)", "x100 fast recovery, range (%)", "x100 protected (%)", "x100 protected, range (%)", "source", "ionizing radiation measured in"])
         for d in out:
             p, k = d["published"], MULT.index(100)
             rng = lambda x: f"{x['low'][k]:.1f} to {x['high'][k]:.1f}"  # noqa: E731
             s = d["ground_error_between_qubits"]
-            w.writerow([d["material"], d["base"], round(d["t1_us"]), f"{p['none']['error'][0]:.1f}", f"{s[0]:.1f} to {s[1]:.1f}" if s else "not given", f"{p['none']['error'][k]:.1f}", rng(p["none"]), f"{p['strong']['error'][k]:.1f}", rng(p["strong"]), "arXiv:" + d["source"], " ".join("arXiv:" + x for x in d["radiation_sources"]) or "none found"])
+            w.writerow([d["material"], d["base"], round(d["t1_us"]), f"{p['slow']['error'][0]:.1f}", f"{s[0]:.1f} to {s[1]:.1f}" if s else "not given", *(x for c in CASES for x in (f"{p[c]['error'][k]:.1f}", rng(p[c]))), "arXiv:" + d["source"], " ".join("arXiv:" + x for x in d["radiation_sources"]) or "none found"])
     page = HERE.parent / "docs" / "index.html"
     es = {"silicon": "silicio", "sapphire": "zafiro"}
     data = [dict(en=f"{d['material']} on {d['base']}", es=f"{d['material_es']} sobre {es[d['base']]}", src=d["source"], rad=d["radiation_sources"], e=[d["published"][c]["error"] for c in CASES],
