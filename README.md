@@ -33,13 +33,13 @@ The demo uses a different reference chip from the results below: median gate and
 
 ![Radiation bursts on Surface-17](results/radiation_bursts.png)
 
-**1. How strong a burst hurts.** Without bursts, Surface-17 on Garnet has 3.06 % logical error per round. It doubles when the quasiparticles limit T1 to about **19 µs**. That is only about half of the typical T1 of the qubits used (38.6 µs on average). At T1 ≈ 1 µs, the size of the largest hits measured by Google, the logical qubit is lost (close to 50 %).
+**1. How strong a burst hurts.** Without bursts, Surface-17 on Garnet has 2.94 % logical error per round. It doubles when the quasiparticles limit T1 to about **20 µs**. That is only about half of the typical T1 of the qubits used (38.6 µs on average). At T1 ≈ 1 µs, the size of the largest hits measured by Google, the logical qubit is lost (close to 50 %).
 
 **2. One large hit** (peak T1 = 1 µs):
 
 | Chip type | Degraded per hit | Rounds degraded per hit |
 |---|---|---|
-| No gap engineering (τ = 25 ms) | 74 ms | about 97,000 |
+| No gap engineering (τ = 25 ms) | 74 ms | about 98,000 |
 | Gap engineered (τ = 0.4 ms, peak size assumed) | 1.2 ms | about 1,600 |
 
 **3. Share of time the logical qubit is degraded:**
@@ -50,6 +50,8 @@ The demo uses a different reference chip from the results below: median gate and
 | ×10 (what-if) | 7.1 % | 0.00033 % |
 | ×100 (what-if) | 55 % | 0.0033 % |
 | ×1000 (what-if) | 100 % | 0.033 % |
+
+> **Correction (26 December 2026).** IQM's example model gives Qiskit's depolarizing parameters. They were used directly as the probability of a Pauli error, which overstated the one-qubit gate errors by 4/3 and the two-qubit gate errors by 16/15. `garnet_model/garnet_calibration.json` now holds the converted values (3/4 and 15/16), and the results above were computed again: 3.06 % → 2.94 % per round without bursts, and 19 → 20 µs. The shares of degraded time stay the same at the precision of the table. This correction does not cover the demo and `materials/`, which use other published gate errors.
 
 ## What this shows
 
@@ -97,10 +99,11 @@ It takes about 20 seconds. `--quick` uses 20,000 shots instead of 200,000. Resul
 **Pregunta:** un impacto de radiación (rayo cósmico o radiactividad) puede dejar inservible un chip superconductor durante milisegundos. ¿Qué le pasa a Surface-17 en IQM Garnet, cuánto ayudan los materiales y qué pasa con 10, 100 o 1000 veces más radiación, como podría ocurrir en el espacio?
 
 - **Datos reales (de Google):** sin "ingeniería del gap", un impacto cada 10 segundos que dura de 25 a 30 ms. Con ingeniería del gap (un cambio de materiales en la unión Josephson), una ráfaga por hora que dura unos 0,4 ms.
-- **Resultado 1:** el error lógico de Surface-17 se duplica cuando la radiación limita el T1 a unos 19 µs, la mitad del T1 típico de esos qubits. Con los impactos más fuertes (T1 de 1 µs), el qubit lógico se pierde.
+- **Resultado 1:** el error lógico de Surface-17 se duplica cuando la radiación limita el T1 a unos 20 µs, la mitad del T1 típico de esos qubits. Con los impactos más fuertes (T1 de 1 µs), el qubit lógico se pierde.
 - **Resultado 2:** en tierra, sin ingeniería del gap, el qubit lógico está degradado el 0,74 % del tiempo. Con ingeniería del gap, el 0,000033 %: unas 20.000 veces menos.
 - **Resultado 3 (escenarios, no medidos):** con 100 veces más impactos, el chip sin ingeniería del gap estaría degradado el 55 % del tiempo. Con ingeniería del gap, incluso con 1000 veces más, menos del 0,1 %, sin contar los errores de fase, que podrían sumar cerca del 1,4 %.
 - **Conclusión:** para llevar computación cuántica al espacio, **la ciencia de materiales es la clave**.
+- **Corrección (26 de diciembre de 2026):** los errores de las puertas del modelo de IQM estaban en otra unidad y no se convertían. Ya está corregido: 3,06 % → 2,94 % por ronda sin ráfagas. El tiempo degradado no cambia con la precisión de la tabla.
 - **Límites:** no hay datos publicados de ráfagas en Garnet, los niveles del espacio son escenarios y no mediciones, y todavía faltan los errores de fase por cambios de frecuencia.
 
 ## Files
@@ -111,7 +114,7 @@ It takes about 20 seconds. `--quick` uses 20,000 shots instead of 200,000. Resul
 | `garnet_model/calibrated_noise.py` | `CalibratedPhysicalNoise`: per-qubit, per-coupler noise for Deltakit (copy of [deltakit-calibrated-noise](https://github.com/WilmerGaspar/deltakit-calibrated-noise) 0.1.0). |
 | `garnet_model/garnet.py` | The native Surface-17 circuit on Garnet with Deltakit noise, decoding and logical error. |
 | `garnet_model/native_circuit.py` | The native gate sequence (H, CZ, reset, measurement). |
-| `garnet_model/garnet_calibration.json` | IQM's example Garnet values (20 qubits, 30 couplers); not a live calibration. |
+| `garnet_model/garnet_calibration.json` | IQM's example Garnet values (20 qubits, 30 couplers), with gate errors converted to Pauli-error probabilities; not a live calibration. |
 | `results/` | The numbers (JSON) and the figure. |
 | `docs/index.html` | The interactive demo (one file, with its precomputed numbers). |
 | `materials/` | The 20 materials: data, calculation, ranges, limits and a check against a real chip. |
