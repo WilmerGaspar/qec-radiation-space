@@ -51,7 +51,7 @@ The demo uses a different reference chip from the results below: median gate and
 | ×100 (what-if) | 55 % | 0.0033 % |
 | ×1000 (what-if) | 100 % | 0.033 % |
 
-> **Correction (26 December 2026).** IQM's example model gives Qiskit's depolarizing parameters. They were used directly as the probability of a Pauli error, which overstated the one-qubit gate errors by 4/3 and the two-qubit gate errors by 16/15. `garnet_model/garnet_calibration.json` now holds the converted values (3/4 and 15/16), and the results above were computed again: 3.06 % → 2.94 % per round without bursts, and 19 → 20 µs. The shares of degraded time stay the same at the precision of the table. This correction does not cover the demo and `materials/`, which use other published gate errors.
+> **Correction (26 December 2026).** IQM's example model gives Qiskit's depolarizing parameters. They were used directly as the probability of a Pauli error, which overstated the one-qubit gate errors by 4/3 and the two-qubit gate errors by 16/15. `garnet_model/garnet_calibration.json` now holds the converted values (3/4 and 15/16), and the results above were computed again: 3.06 % → 2.94 % per round without bursts, and 19 → 20 µs. The shares of degraded time stay the same at the precision of the table. The demo and `materials/` use other published gate errors. They had a different conversion mistake, corrected on the same day ([details](materials/README.md)).
 
 ## What this shows
 

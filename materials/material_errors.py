@@ -18,7 +18,9 @@ HERE = Path(__file__).resolve().parent
 FREQ = 4.7e9  # Hz, common frequency used to turn Q into T1
 ROUNDS, CYCLE = 10, 1.1  # cycle in us, arXiv:2408.13687
 READOUT = 0.5  # us that an ancilla waits before and during its readout (assumption)
-CHIPS = {"published": (9e-4, 5e-3, 3e-2), "better": (1.8e-4, 1e-3, 6e-3)}  # 1-qubit, CZ, readout; arXiv:2408.12433 medians, and 5 times lower
+# 1-qubit, CZ, readout; arXiv:2408.12433 medians, and 5 times lower. The paper gives average gate errors r = 1 - fidelity
+# (randomized benchmarking); Stim needs the probability of a Pauli error, which is 3/2 r (1 qubit) and 5/4 r (2 qubits).
+CHIPS = {"published": (1.5 * 9e-4, 1.25 * 5e-3, 3e-2), "better": (1.5 * 1.8e-4, 1.25 * 1e-3, 6e-3)}
 GRID = [.15, .25, .4, .7, 1, 1.5, 2.2, 3.2, 5, 8, 12, 18, 27, 40, 60, 85, 120, 170, 250, 360, 520, 800, 1200]  # T1, us
 CASES = {"slow": (1 / 10, 25e-3), "fast": (1 / 10, 1.3e-4), "protected": (1 / 3600, 4e-4)}  # impacts per second, recovery time in s; see recovery_times.csv
 MULT = [1, 3, 10, 30, 100, 300, 1000]

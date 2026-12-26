@@ -4,6 +4,8 @@ This folder holds everything behind the [interactive demo](https://wilmergaspar.
 
 **Status: first version.** This is an exploratory simulation. It is not a measurement, a prediction for a real chip or an engineering tool.
 
+> **Correction (26 December 2026).** The gate errors of the reference chip (0.09 % and 0.5 %) are average gate errors from randomized benchmarking. Earlier versions used them directly as the probability of a Pauli error, which is what Stim needs, so the results were too optimistic. They are now converted: 0.135 % (3/2 of the average error, one qubit) and 0.625 % (5/4, two qubits). On the ground, the errors rise by 0.5 to 2.5 per 100 runs (tantalum on silicon: 7.2 → 8.9). At 100 times the impacts with slow recovery, they rise by 0.3 to 1.1 (31.7 → 32.7). The order of the 20 devices does not change.
+
 | File | What it is |
 |---|---|
 | `materials.csv` | Input: 20 published devices, with quality factor Q (mean, lowest and highest qubit), number of qubits, lab and source. |
@@ -37,7 +39,7 @@ They take about 35, 10 and 15 seconds on 4 cores. The seeds are fixed. The file 
 
 | Value | Used | Where it comes from |
 |---|---|---|
-| Errors: 1 qubit, CZ, readout | 0.09 %, 0.5 %, 3 % | Published medians of one 20-qubit chip, [arXiv:2408.12433](https://arxiv.org/abs/2408.12433) |
+| Errors: 1 qubit, CZ, readout | 0.135 %, 0.625 %, 3 % | Published medians of one 20-qubit chip, [arXiv:2408.12433](https://arxiv.org/abs/2408.12433). The paper gives average gate errors of 0.09 % and 0.5 %; here they are converted to Pauli errors (× 3/2 and × 5/4) |
 | Round time | 1.1 µs | [arXiv:2408.13687](https://arxiv.org/abs/2408.13687) |
 | T2 | equal to T1 | Assumption |
 | Impacts, slow recovery | 1 every 10 s, τ = 25 ms, T1 down to 1 µs (the largest impacts) | [arXiv:2104.05219](https://arxiv.org/abs/2104.05219) |
@@ -50,7 +52,7 @@ They take about 35, 10 and 15 seconds on 4 cores. The seeds are fixed. The file 
 
 - **Impacts:** every result has a range. It covers impacts that last 4 times more, 4 times less, or are 10 times weaker.
 - **Qubits:** `results.csv` gives the spread between the best and the worst qubit of each paper, when the paper lists them.
-- **T2:** with T2 = 0.5 T1 and memory X, tantalum on silicon goes from 7.3 % to 8.6 %, and bare niobium from 16.7 % to 27.0 % (`checks` in `results.json`).
+- **T2:** with T2 = 0.5 T1 and memory X, tantalum on silicon goes from 8.8 % to 10.4 %, and bare niobium from 18.8 % to 28.9 % (`checks` in `results.json`).
 
 ## Recovery time matters most
 
@@ -58,11 +60,11 @@ Published recovery times go from 13 µs to 25 ms, a factor of about 2,000 (`reco
 
 | Recovery time | Measured on | Errors per 100 runs |
 |---|---|---|
-| 21 µs | tantalum next to the junction, sapphire, [arXiv:2402.04245](https://arxiv.org/abs/2402.04245) | 6.9 |
-| 130 µs | niobium, silicon, [arXiv:2012.06029](https://arxiv.org/abs/2012.06029) | 7.0 |
-| 0.7 ms | aluminum, [arXiv:2505.08104](https://arxiv.org/abs/2505.08104) and [arXiv:2402.03208](https://arxiv.org/abs/2402.03208) | 7.9 |
-| 6 ms | aluminum, slow junction orientation, [arXiv:2402.03208](https://arxiv.org/abs/2402.03208) | 14.8 |
-| 25 ms | aluminum, [arXiv:2104.05219](https://arxiv.org/abs/2104.05219) | 31.7 |
+| 21 µs | tantalum next to the junction, sapphire, [arXiv:2402.04245](https://arxiv.org/abs/2402.04245) | 8.6 |
+| 130 µs | niobium, silicon, [arXiv:2012.06029](https://arxiv.org/abs/2012.06029) | 8.8 |
+| 0.7 ms | aluminum, [arXiv:2505.08104](https://arxiv.org/abs/2505.08104) and [arXiv:2402.03208](https://arxiv.org/abs/2402.03208) | 9.6 |
+| 6 ms | aluminum, slow junction orientation, [arXiv:2402.03208](https://arxiv.org/abs/2402.03208) | 16.4 |
+| 25 ms | aluminum, [arXiv:2104.05219](https://arxiv.org/abs/2104.05219) | 32.7 |
 
 The three chips with niobium or tantalum next to the aluminum junction recovered in 13 to 130 µs. The all-aluminum chips took 0.7 to 25 ms, except one with a gap-engineered junction that recovered in about 0.1 ms ([arXiv:2603.13460](https://arxiv.org/abs/2603.13460)). Two of the papers point to the contact between the two metals ([arXiv:2602.23544](https://arxiv.org/abs/2602.23544), [arXiv:2402.04245](https://arxiv.org/abs/2402.04245)). **This is a pattern in a few chips, not a proof:** they also differ in size, design and mounting.
 
@@ -91,7 +93,7 @@ Google published the data of a 25-qubit repetition code that was hit once by a h
 
 - **What it supports:** the step from extra decay to logical errors, and the assumption that a large impact hits all the qubits at once.
 - **What it does not check:** how long impacts last, how often they come, other materials or gap engineering. It is one impact on one chip, and its strength comes from the same runs.
-- **A warning about our slow case:** this impact was weaker than the one we use. At its strongest it limited T1 to about 1.8 µs, and it faded faster at first. With its shape, tantalum on silicon at 100 times the impacts would give about 15 to 26 errors per 100 runs instead of 32. The time between runs is not published; we tried 46 to 120 µs.
+- **A warning about our slow case:** this impact was weaker than the one we use. At its strongest it limited T1 to about 1.8 µs, and it faded faster at first. With its shape, tantalum on silicon at 100 times the impacts would give about 17 to 27 errors per 100 runs instead of 33. The time between runs is not published; we tried 46 to 120 µs.
 
 ## Limits (read before quoting)
 
@@ -100,6 +102,8 @@ Google published the data of a 25-qubit repetition code that was hit once by a h
 - **The page lets you choose the recovery time because it is not known for most of these 20 chips.** Impacts are otherwise the same for every metal and base. Real chips differ. For example, [arXiv:2602.06202](https://arxiv.org/abs/2602.06202) models phonons that live about three times longer in sapphire than in silicon at one frequency.
 - **No spread in space.** A real impact starts at one point and spreads.
 - **The decoder does not know that an impact is happening.**
+- **Do not read small differences.** The matching decoder changes its choices at some lifetimes, which adds steps of up to about 1 error per 100 runs to the curve.
+- **Some decay is counted twice.** The published gate errors already include the decay of the reference chip during its gates, and the waiting error is added on top. This makes the results somewhat pessimistic.
 - **Aluminum on silicon** uses films of 300 nm or more, without the two qubits that the paper excludes and without qubits limited by the Purcell effect.
 
 ## Related work
